@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { ArrowRight, FileDown, Sparkles } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './Icons';
-import Lanyard3D from './Lanyard3D';
+
+const Lanyard3D = lazy(() => import('./Lanyard3D'));
 
 export default function Hero() {
   const roles = [
@@ -38,8 +39,10 @@ export default function Hero() {
 
   return (
     <section id="Home" className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-visible min-h-[680px]">
-      {/* Full-Hero 3D Lanyard Layer (sits behind text z-20 so text is never covered, never clipped!) */}
-      <Lanyard3D />
+      {/* Full-Hero 3D Lanyard Layer (lazy-loaded so Three.js doesn't block initial paint!) */}
+      <Suspense fallback={null}>
+        <Lanyard3D />
+      </Suspense>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 pointer-events-none">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">

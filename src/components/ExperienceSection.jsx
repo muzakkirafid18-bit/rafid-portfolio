@@ -161,7 +161,7 @@ export default function ExperienceSection() {
                   <span>Open for Internship / PKL & Collab</span>
                 </div>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Siap berkontribusi sebagai Backend Developer Intern (Laravel, PHP, MySQL/PostgreSQL) serta menempuh 2 skema uji kompetensi nasional BNSP bulan ini.
+                  Siap berkontribusi sebagai Backend Developer Intern (Laravel, PHP, MySQL/PostgreSQL). Telah lulus Uji Kompetensi #1 berpredikat <strong className="text-blue-200">Sangat Kompeten</strong> dan sedang mempersiapkan skema BNSP #2.
                 </p>
               </div>
             </div>

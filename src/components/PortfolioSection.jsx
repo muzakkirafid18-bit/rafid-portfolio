@@ -19,6 +19,19 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { GithubIcon } from './Icons';
+import {
+  PhpLogo,
+  LaravelLogo,
+  MySqlLogo,
+  PostgresLogo,
+  SqlServerLogo,
+  SupabaseLogo,
+  JavaScriptLogo,
+  TailwindLogo,
+  HtmlCssLogo,
+  CSharpLogo,
+  GitLogo,
+} from './TechIcons';
 
 export default function PortfolioSection() {
   const [activeTab, setActiveTab] = useState('projects'); // 'projects' | 'certificates' | 'achievements' | 'tech'
@@ -334,26 +347,26 @@ public static void SubmitDonasi(int idProgram, int idDonatur, decimal jumlah, st
       badge: 'Verified Graduate',
     },
     {
-      title: 'Kandidat 2x Uji Kompetensi Nasional BNSP',
+      title: 'Kandidat Uji Kompetensi Nasional BNSP #2',
       issuer: 'BNSP / SMKN 1 Cibinong',
-      year: 'Target Bulan Ini',
-      desc: 'Terpilih mengikuti persiapan intensif 2 skema uji kompetensi sertifikasi profesi nasional bidang Rekayasa Perangkat Lunak.',
+      year: 'Target Berikutnya',
+      desc: 'Setelah meraih predikat Sangat Kompeten di Uji Kompetensi #1, saat ini mempersiapkan skema uji kompetensi profesi nasional berikutnya.',
       badge: 'Upcoming Milestone',
     },
   ];
 
   const techStack = [
-    { name: 'PHP Native', category: 'Backend', badge: 'Core', icon: '🐘', desc: 'PDO Prepared Statements, Session Auth, & Arsitektur Modular.' },
-    { name: 'Laravel', category: 'Backend', badge: 'Framework', icon: '🔥', desc: 'MVC, Routing, Eloquent ORM, Migrations, & Blade.' },
-    { name: 'MySQL', category: 'Database', badge: '54+ Tables', icon: '🐬', desc: 'Normalisasi 3NF, Foreign Keys, Indexing, & Relasi Kompleks.' },
-    { name: 'PostgreSQL', category: 'Database', badge: 'Relational', icon: '🐘', desc: 'Skema relasional ketat, constraints, dan query analitik.' },
-    { name: 'SQL Server', category: 'Database', badge: '.NET Data', icon: '🗄️', desc: 'Integrasi .mdf untuk aplikasi desktop C# WinForms.' },
-    { name: 'Supabase', category: 'BaaS', badge: 'Exploring', icon: '⚡', desc: 'PostgreSQL cloud, REST API & real-time storage.' },
-    { name: 'JavaScript', category: 'Frontend', badge: 'OOP & Exploring', icon: '✨', desc: 'Sintaks dasar, konsep OOP, serta eksplorasi logika interaktif.' },
-    { name: 'Tailwind CSS', category: 'Frontend', badge: 'Styling', icon: '🎨', desc: 'Responsive UI modern, glassmorphism, & utility classes.' },
-    { name: 'HTML5 & CSS3', category: 'Frontend', badge: 'Markup', icon: '🌐', desc: 'Struktur semantik, Flexbox, Grid, dan animasi CSS.' },
-    { name: 'C# (.NET)', category: 'Desktop', badge: 'WinForms', icon: '🎯', desc: 'OOP, Multi-Role Desktop UI, dan SQL Server integration.' },
-    { name: 'Git & GitHub', category: 'Tools', badge: 'VCS', icon: '🐙', desc: 'Branching, commit history, & kolaborasi repository.' },
+    { name: 'PHP Native', category: 'Backend', badge: 'Core', icon: <PhpLogo />, desc: 'PDO Prepared Statements, Session Auth, & Arsitektur Modular.' },
+    { name: 'Laravel', category: 'Backend', badge: 'Framework', icon: <LaravelLogo />, desc: 'MVC, Routing, Eloquent ORM, Migrations, & Blade.' },
+    { name: 'MySQL', category: 'Database', badge: '54+ Tables', icon: <MySqlLogo />, desc: 'Normalisasi 3NF, Foreign Keys, Indexing, & Relasi Kompleks.' },
+    { name: 'PostgreSQL', category: 'Database', badge: 'Relational', icon: <PostgresLogo />, desc: 'Skema relasional ketat, constraints, dan query analitik.' },
+    { name: 'SQL Server', category: 'Database', badge: '.NET Data', icon: <SqlServerLogo />, desc: 'Integrasi .mdf untuk aplikasi desktop C# WinForms.' },
+    { name: 'Supabase', category: 'BaaS', badge: 'Exploring', icon: <SupabaseLogo />, desc: 'PostgreSQL cloud, REST API & real-time storage.' },
+    { name: 'JavaScript', category: 'Frontend', badge: 'OOP & Exploring', icon: <JavaScriptLogo />, desc: 'Sintaks dasar, konsep OOP, serta eksplorasi logika interaktif.' },
+    { name: 'Tailwind CSS', category: 'Frontend', badge: 'Styling', icon: <TailwindLogo />, desc: 'Responsive UI modern, glassmorphism, & utility classes.' },
+    { name: 'HTML5 & CSS3', category: 'Frontend', badge: 'Markup', icon: <HtmlCssLogo />, desc: 'Struktur semantik, Flexbox, Grid, dan animasi CSS.' },
+    { name: 'C# (.NET)', category: 'Desktop', badge: 'WinForms', icon: <CSharpLogo />, desc: 'OOP, Multi-Role Desktop UI, dan SQL Server integration.' },
+    { name: 'Git & GitHub', category: 'Tools', badge: 'VCS', icon: <GitLogo />, desc: 'Branching, commit history, & kolaborasi repository.' },
   ];
 
   return (
@@ -522,7 +535,7 @@ public static void SubmitDonasi(int idProgram, int idDonatur, decimal jumlah, st
                   </div>
                 </div>
 
-                {cert.image && (
+                {cert.image ? (
                   <div
                     onClick={() => setSelectedCert(cert)}
                     className="cursor-pointer rounded-2xl overflow-hidden border border-white/10 hover:border-blue-400/50 transition-all relative aspect-[16/10] bg-[#040611] group/img"
@@ -537,6 +550,21 @@ public static void SubmitDonasi(int idProgram, int idDonatur, decimal jumlah, st
                         <ImageIcon className="w-3.5 h-3.5 text-blue-400" /> Klik untuk perbesar
                       </span>
                     </div>
+                  </div>
+                ) : (
+                  <div
+                    onClick={() => setSelectedCert(cert)}
+                    className="cursor-pointer rounded-2xl overflow-hidden border border-dashed border-blue-400/30 hover:border-blue-400/60 transition-all relative aspect-[16/10] bg-gradient-to-br from-[#090d22] via-[#060918] to-[#0d112b] flex flex-col items-center justify-center p-6 text-center space-y-2.5"
+                  >
+                    <div className="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400">
+                      <Award className="w-6 h-6" />
+                    </div>
+                    <div className="font-mono text-xs font-semibold text-blue-300 uppercase tracking-wider">
+                      In Preparation • BNSP Skema #2
+                    </div>
+                    <p className="text-[11px] text-slate-400 max-w-xs">
+                      Sertifikat fisik akan ditambahkan setelah ujian kompetensi nasional selesai.
+                    </p>
                   </div>
                 )}
 
@@ -598,7 +626,7 @@ public static void SubmitDonasi(int idProgram, int idDonatur, decimal jumlah, st
               <div key={idx} className="cosmic-card rounded-2xl p-5 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="text-2xl p-2 rounded-xl bg-white/5 border border-white/10">
+                    <span className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
                       {tech.icon}
                     </span>
                     <div>
