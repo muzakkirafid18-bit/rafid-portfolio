@@ -18,10 +18,19 @@ export default function AboutSection() {
     setCursor((prev) => ({ ...prev, active: false }));
   };
 
+  const handleTouchMove = (e) => {
+    const el = portraitRef.current;
+    if (!el || !e.touches?.[0]) return;
+    const rect = el.getBoundingClientRect();
+    const x = ((e.touches[0].clientX - rect.left) / rect.width) * 100;
+    const y = ((e.touches[0].clientY - rect.top) / rect.height) * 100;
+    setCursor({ x, y, active: true });
+  };
+
   const maskStyle = cursor.active
     ? {
-        maskImage: `radial-gradient(circle 95px at ${cursor.x}% ${cursor.y}%, black 52%, transparent 100%)`,
-        WebkitMaskImage: `radial-gradient(circle 95px at ${cursor.x}% ${cursor.y}%, black 52%, transparent 100%)`,
+        maskImage: `radial-gradient(circle 105px at ${cursor.x}% ${cursor.y}%, black 52%, transparent 100%)`,
+        WebkitMaskImage: `radial-gradient(circle 105px at ${cursor.x}% ${cursor.y}%, black 52%, transparent 100%)`,
       }
     : {
         maskImage: 'radial-gradient(circle 0px at 50% 50%, black 0%, transparent 0%)',
@@ -32,7 +41,7 @@ export default function AboutSection() {
     <section id="About" className="py-24 sm:py-32 relative border-t border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Centered Top Title (just like alfari.my.id) */}
+        {/* Centered Top Title */}
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="font-display text-4xl sm:text-5xl font-bold text-white tracking-tight">
             About Me
@@ -67,7 +76,7 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Center Column (4 cols): Pure Subject Cutout + Orbit + Spider-Man Spotlight */}
+          {/* Center Column (4 cols): Photorealistic Cutout + Cursor Spider-Man Spotlight Reveal */}
           <div className="lg:col-span-4 flex justify-center relative">
             <div className="relative w-72 sm:w-80 aspect-[3/4] flex items-center justify-center group">
               
@@ -91,139 +100,31 @@ export default function AboutSection() {
                 ref={portraitRef}
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleMouseLeave}
                 className="relative w-full h-full overflow-hidden cursor-none"
                 style={{
-                  maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                  WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                  maskImage: 'linear-gradient(to bottom, black 86%, transparent 100%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, black 86%, transparent 100%)',
                 }}
               >
-                {/* Layer 1: Pure Subject Cutout (background 100% removed via SVG silhouette clip) */}
-                <svg viewBox="0 0 300 400" className="w-full h-full select-none pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <clipPath id="rafidSubjectClip">
-                      <path d="M 116 34 C 142 36, 157 56, 157 86 C 166 94, 166 116, 156 128 C 158 136, 165 146, 178 152 C 220 162, 246 194, 260 250 L 266 294 L 261 298 C 268 336, 274 374, 271 400 L 89 400 C 96 368, 105 332, 106 322 C 101 304, 86 292, 76 283 C 85 246, 102 204, 114 176 C 102 178, 88 168, 82 155 L 75 147 C 70 135, 67 122, 65 108 C 61 94, 60 84, 62 74 C 66 48, 90 34, 116 34 Z" />
-                    </clipPath>
-                  </defs>
-                  <image
-                    href="/about-rafid-new.jpg"
-                    x="0"
-                    y="0"
-                    width="300"
-                    height="400"
-                    preserveAspectRatio="xMidYMid slice"
-                    clipPath="url(#rafidSubjectClip)"
-                  />
-                </svg>
+                {/* Layer 1: Base Clean Portrait (Pure #050510 blended seamlessly with mix-blend-lighten) */}
+                <img
+                  src="/about-frog-normal.jpg"
+                  alt="Rafid Muzakki Putra Andryan"
+                  className="w-full h-full object-cover mix-blend-lighten select-none pointer-events-none"
+                />
 
-                {/* Layer 2: Cursor Spotlight Reveal (Spider-Man Mask + Big Eyes + Suit) */}
-                <div
-                  className="absolute inset-0 pointer-events-none transition-opacity duration-150"
+                {/* Layer 2: Pixel-Aligned Photorealistic Spider-Man Suit Reveal under Cursor */}
+                <img
+                  src="/about-frog-spiderman.jpg"
+                  alt="Rafid Muzakki Spider-Man Suit Reveal"
+                  className="absolute inset-0 w-full h-full object-cover mix-blend-lighten select-none pointer-events-none transition-opacity duration-150"
                   style={{
                     ...maskStyle,
                     opacity: cursor.active ? 1 : 0,
                   }}
-                >
-                  <svg viewBox="0 0 300 400" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <radialGradient id="spideyHeadGrad" cx="35%" cy="50%" r="60%">
-                        <stop offset="0%" stopColor="#ef4444" />
-                        <stop offset="55%" stopColor="#b91c1c" />
-                        <stop offset="100%" stopColor="#450a0a" />
-                      </radialGradient>
-                      <radialGradient id="spideySuitGrad" cx="45%" cy="42%" r="65%">
-                        <stop offset="0%" stopColor="#dc2626" />
-                        <stop offset="60%" stopColor="#991b1b" />
-                        <stop offset="100%" stopColor="#3b0712" />
-                      </radialGradient>
-                      {/* Head silhouette matching cropped photo */}
-                      <clipPath id="headMaskClip">
-                        <path d="M 62 74 C 66 46, 90 34, 116 34 C 142 36, 157 56, 157 86 C 166 94, 166 116, 156 128 C 154 142, 134 166, 114 176 C 102 178, 88 168, 82 155 L 75 147 C 70 135, 67 122, 65 108 C 61 94, 60 84, 62 74 Z" />
-                      </clipPath>
-                      {/* Torso / White T-shirt silhouette following the V-neck collar */}
-                      <clipPath id="torsoSuitClip">
-                        <path d="M 114 176 C 118 196, 122 212, 126 216 C 142 198, 158 172, 178 152 C 220 162, 246 194, 260 250 L 266 294 L 222 302 L 225 400 L 89 400 L 106 322 L 76 283 L 104 202 Z" />
-                      </clipPath>
-                    </defs>
-
-                    {/* 1. FULL SPIDER-MAN SUIT (Smooth Red Webbed Suit across Neck, Chest, & Arms) */}
-                    <g clipPath="url(#rafidSubjectClip)" style={{ mixBlendMode: 'multiply' }}>
-                      <rect x="60" y="130" width="220" height="275" fill="url(#spideySuitGrad)" />
-
-                      {/* Continuous Webbing across Neck, Chest & Shoulders */}
-                      <g stroke="#09090b" strokeWidth="1.6" strokeOpacity="0.85" fill="none">
-                        <line x1="142" y1="268" x2="112" y2="140" />
-                        <line x1="142" y1="268" x2="152" y2="132" />
-                        <line x1="142" y1="268" x2="185" y2="145" />
-                        <line x1="142" y1="268" x2="235" y2="180" />
-                        <line x1="142" y1="268" x2="265" y2="268" />
-                        <line x1="142" y1="268" x2="225" y2="395" />
-                        <line x1="142" y1="268" x2="142" y2="400" />
-                        <line x1="142" y1="268" x2="90" y2="395" />
-                        <line x1="142" y1="268" x2="75" y2="285" />
-                        <circle cx="142" cy="268" r="22" />
-                        <circle cx="142" cy="268" r="44" />
-                        <circle cx="142" cy="268" r="70" />
-                        <circle cx="142" cy="268" r="98" />
-                        <circle cx="142" cy="268" r="128" />
-                      </g>
-
-                      {/* Iconic Black Spider Chest Emblem */}
-                      <g fill="#050507" transform="translate(142, 268) rotate(-8)">
-                        <ellipse cx="0" cy="2" rx="5.5" ry="9" />
-                        <circle cx="0" cy="-9" r="3.5" />
-                        <path
-                          d="M-4 -3 Q-16 -16 -20 -26 M-4 -1 Q-18 -5 -25 -13 M-4 2 Q-18 6 -24 16 M-3 5 Q-14 18 -16 28"
-                          stroke="#050507"
-                          strokeWidth="2.6"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M4 -3 Q16 -16 20 -26 M4 -1 Q18 -5 25 -13 M4 2 Q18 6 24 16 M3 5 Q14 18 16 28"
-                          stroke="#050507"
-                          strokeWidth="2.6"
-                          strokeLinecap="round"
-                        />
-                      </g>
-                    </g>
-
-                    {/* 2. SPIDER-MAN MASK ON HEAD (Big Iconic White Eye Lenses!) */}
-                    <g clipPath="url(#headMaskClip)">
-                      <rect x="55" y="30" width="120" height="160" fill="url(#spideyHeadGrad)" />
-                      {/* Web lines radiating from nose bridge (92, 124) */}
-                      <g stroke="#09090b" strokeWidth="1.4" strokeOpacity="0.82" fill="none">
-                        <line x1="92" y1="124" x2="62" y2="75" />
-                        <line x1="92" y1="124" x2="96" y2="35" />
-                        <line x1="92" y1="124" x2="148" y2="42" />
-                        <line x1="92" y1="124" x2="168" y2="95" />
-                        <line x1="92" y1="124" x2="155" y2="155" />
-                        <line x1="92" y1="124" x2="112" y2="180" />
-                        <line x1="92" y1="124" x2="72" y2="165" />
-                        <line x1="92" y1="124" x2="62" y2="128" />
-                        <circle cx="92" cy="124" r="15" />
-                        <circle cx="92" cy="124" r="30" />
-                        <circle cx="92" cy="124" r="47" />
-                        <circle cx="92" cy="124" r="66" />
-                      </g>
-
-                      {/* BIG Iconic Left Spider-Man Eye Lens */}
-                      <path
-                        d="M 65 110 C 66 92, 83 96, 89 114 C 84 126, 70 124, 65 110 Z"
-                        fill="#f8fafc"
-                        stroke="#09090b"
-                        strokeWidth="4.2"
-                        strokeLinejoin="round"
-                      />
-                      {/* BIG Iconic Right Spider-Man Eye Lens */}
-                      <path
-                        d="M 99 116 C 106 96, 134 91, 141 104 C 134 125, 110 130, 99 116 Z"
-                        fill="#f8fafc"
-                        stroke="#09090b"
-                        strokeWidth="4.5"
-                        strokeLinejoin="round"
-                      />
-                    </g>
-                  </svg>
-                </div>
+                />
 
                 {/* Cyan Cursor Dot Indicator */}
                 {cursor.active && (
