@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { FileText, ArrowUpRight } from 'lucide-react';
+import { Reveal } from './Reveal';
 
 export default function AboutSection() {
   const portraitRef = useRef(null);
@@ -42,17 +43,17 @@ export default function AboutSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Centered Top Title */}
-        <div className="text-center mb-12 sm:mb-16">
+        <Reveal className="text-center mb-12 sm:mb-16">
           <h2 className="font-display text-4xl sm:text-5xl font-bold text-white tracking-tight">
             About Me
           </h2>
-        </div>
+        </Reveal>
 
         {/* 3-Column Layout: Left Name+CTA | Center Portrait | Right Bio+CTA */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           
           {/* Left Column (4 cols): Hi, I'm + Name + Hubungi Saya */}
-          <div className="lg:col-span-4 space-y-5 text-center lg:text-left">
+          <Reveal delay={0.08} className="lg:col-span-4 space-y-5 text-center lg:text-left">
             <h3 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.15] tracking-tight">
               <span className="text-blue-500">Hi, I&apos;m</span>
               <br />
@@ -74,10 +75,10 @@ export default function AboutSection() {
                 <span>Hubungi Saya</span>
               </a>
             </div>
-          </div>
+          </Reveal>
 
           {/* Center Column (4 cols): Photorealistic Cutout + Cursor Spider-Man Spotlight Reveal */}
-          <div className="lg:col-span-4 flex justify-center relative">
+          <Reveal delay={0.16} className="lg:col-span-4 flex justify-center relative">
             <div className="relative w-72 sm:w-80 aspect-[3/4] flex items-center justify-center group">
               
               {/* Subtle Orbit Rings behind portrait */}
@@ -135,10 +136,10 @@ export default function AboutSection() {
                 )}
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column (4 cols): 2 Paragraphs Bio + Lihat Projek */}
-          <div className="lg:col-span-4 space-y-5 text-center lg:text-left">
+          <Reveal delay={0.24} className="lg:col-span-4 space-y-5 text-center lg:text-left">
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
               Saya adalah <strong className="text-white font-semibold">Backend Developer</strong> yang berfokus pada pengembangan arsitektur sistem yang fungsional sekaligus skalabel. Saya senang memadukan logika kode, perancangan database relasional, dan API untuk membangun aplikasi yang andal.
             </p>
@@ -156,7 +157,7 @@ export default function AboutSection() {
                 <ArrowUpRight className="w-4 h-4 text-slate-400" />
               </a>
             </div>
-          </div>
+          </Reveal>
 
         </div>
       </div>

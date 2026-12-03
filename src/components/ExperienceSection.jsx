@@ -1,4 +1,5 @@
 import { GraduationCap, Briefcase, FolderGit2, Award, Trophy, Sparkles } from 'lucide-react';
+import { Reveal, StaggerContainer, StaggerItem } from './Reveal';
 
 export default function ExperienceSection() {
   const educations = [
@@ -86,9 +87,9 @@ export default function ExperienceSection() {
               </div>
             </div>
 
-            <div className="space-y-4">
+            <StaggerContainer className="space-y-4">
               {educations.map((edu, idx) => (
-                <div key={idx} className="cosmic-card rounded-2xl p-5 flex items-start gap-4">
+                <StaggerItem key={idx} className="cosmic-card rounded-2xl p-5 flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-blue-950/60 border border-blue-500/20 flex items-center justify-center text-2xl shrink-0">
                     {edu.logo}
                   </div>
@@ -108,9 +109,9 @@ export default function ExperienceSection() {
                       {edu.desc}
                     </p>
                   </div>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </div>
 
           {/* Experience (5 cols) */}
@@ -177,9 +178,9 @@ export default function ExperienceSection() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {stats.map((st, idx) => (
-              <div
+              <StaggerItem
                 key={idx}
                 className={`cosmic-card rounded-3xl p-6 bg-gradient-to-br ${st.glow} relative overflow-hidden group`}
               >
@@ -200,9 +201,9 @@ export default function ExperienceSection() {
                 <div className="text-xs text-slate-400 mt-0.5 font-mono">
                   {st.sub}
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
 
       </div>

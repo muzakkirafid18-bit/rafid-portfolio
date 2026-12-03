@@ -1,4 +1,5 @@
 import CosmicBackground from './components/CosmicBackground';
+import IntroSplash from './components/IntroSplash';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
@@ -13,6 +14,9 @@ import Footer from './components/Footer';
 export default function App() {
   return (
     <div className="relative min-h-screen bg-[#050510] text-slate-200 selection:bg-blue-500 selection:text-white">
+      {/* Cinematic 0.85s Intro Splash (plays once per session) */}
+      <IntroSplash />
+
       {/* Dark Cosmic Starfield, Shooting Stars & Planet Silhouettes */}
       <CosmicBackground />
 

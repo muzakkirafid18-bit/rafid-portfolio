@@ -1,4 +1,5 @@
 import { Music2, ExternalLink } from 'lucide-react';
+import { Reveal } from './Reveal';
 
 export default function SpotifySection() {
   const playlists = [
@@ -18,7 +19,7 @@ export default function SpotifySection() {
 
   return (
     <section className="py-16 sm:py-20 relative border-t border-white/5">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Reveal className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="cosmic-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
@@ -76,7 +77,7 @@ export default function SpotifySection() {
 
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

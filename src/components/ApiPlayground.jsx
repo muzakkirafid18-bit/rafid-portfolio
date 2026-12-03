@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Send, Check, Copy, Sparkles, RefreshCw, Server } from 'lucide-react';
+import { Reveal } from './Reveal';
 
 export default function ApiPlayground() {
   const endpoints = [
@@ -169,7 +170,7 @@ export default function ApiPlayground() {
     <section id="api-playground" className="py-24 relative border-t border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <Reveal className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs font-mono uppercase tracking-widest text-blue-400">
             Backend Developer Console
           </span>
@@ -179,8 +180,9 @@ export default function ApiPlayground() {
           <p className="text-slate-400 text-sm sm:text-base mt-3">
             Uji coba langsung respon JSON mock dari arsitektur backend saya seperti menggunakan Postman atau Swagger.
           </p>
-        </div>
+        </Reveal>
 
+        <Reveal delay={0.1}>
         <div className="cosmic-card rounded-3xl overflow-hidden shadow-2xl">
           {/* Titlebar */}
           <div className="px-6 py-4 bg-[#080c20] border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
@@ -354,6 +356,7 @@ export default function ApiPlayground() {
 
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

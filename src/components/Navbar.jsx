@@ -129,6 +129,16 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-4 left-0 right-0 z-50 px-4 pointer-events-none">
+      {/* Hidden SVG Filter for Liquid Glass Refraction (alfari.my.id glass-surface--svg) */}
+      <svg className="hidden" aria-hidden="true">
+        <defs>
+          <filter id="liquid-glass-refract" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.014 0.035" numOctaves="2" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="11" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+      </svg>
+
       <div className="max-w-xl mx-auto flex flex-col items-center">
         {/* Floating Liquid Glass Capsule (persis alfari.my.id) */}
         <div

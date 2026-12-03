@@ -13,6 +13,7 @@ import {
 import { GithubIcon, LinkedinIcon, InstagramIcon, DiscordIcon } from './Icons';
 import confetti from 'canvas-confetti';
 import { supabase, isSupabaseConfigured } from '../lib/supabaseClient';
+import { Reveal } from './Reveal';
 
 const STORAGE_KEY = 'rafid_portfolio_comments_v2';
 
@@ -211,7 +212,7 @@ export default function ContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <Reveal className="text-center max-w-2xl mx-auto mb-14">
           <span className="text-xs font-mono uppercase tracking-widest text-blue-400">
             Get In Touch
           </span>
@@ -224,7 +225,7 @@ export default function ContactSection() {
           <p className="text-slate-400 text-sm sm:text-base mt-3">
             Ada ide proyek, peluang magang / PKL, atau sekadar ingin meninggalkan jejak di kolom komentar? Silakan!
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           

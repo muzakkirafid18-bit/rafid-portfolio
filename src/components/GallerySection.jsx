@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Camera, X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { Reveal, StaggerContainer, StaggerItem } from './Reveal';
 
 export default function GallerySection() {
   const [selectedIdx, setSelectedIdx] = useState(null);
@@ -57,7 +58,7 @@ export default function GallerySection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <Reveal className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-mono mb-3">
             <Camera className="w-3.5 h-3.5 text-blue-400" />
             <span>Behind The Code</span>
@@ -71,16 +72,16 @@ export default function GallerySection() {
           <p className="text-slate-400 text-sm sm:text-base mt-3">
             Potret singkat perjalanan, kegiatan, dan momen santai di luar layar terminal.
           </p>
-        </div>
+        </Reveal>
 
         {/* Cosmic Bento Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 auto-rows-[240px] sm:auto-rows-[260px] gap-4">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 auto-rows-[240px] sm:auto-rows-[260px] gap-4">
           {photos.map((photo, idx) => (
-            <div
+            <StaggerItem
               key={photo.src}
-              onClick={() => setSelectedIdx(idx)}
               className={`group relative rounded-3xl overflow-hidden cosmic-card cursor-pointer ${photo.span}`}
             >
+              <div onClick={() => setSelectedIdx(idx)} className="w-full h-full relative">
               <img
                 src={photo.src}
                 alt={photo.title}
@@ -110,9 +111,10 @@ export default function GallerySection() {
                   {photo.caption}
                 </p>
               </div>
-            </div>
+              </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
 
         {/* Lightbox Fullscreen Modal */}
         {selectedIdx !== null && (
