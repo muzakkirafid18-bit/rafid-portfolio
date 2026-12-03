@@ -1,42 +1,11 @@
-import { useState, useRef } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import { FileText, ArrowUpRight } from 'lucide-react';
 import { Reveal } from './Reveal';
 
+const FluidRevealPortrait = lazy(() => import('./FluidRevealPortrait'));
+
 export default function AboutSection() {
-  const portraitRef = useRef(null);
-  const [cursor, setCursor] = useState({ x: 50, y: 50, active: false });
-
-  const handleMouseMove = (e) => {
-    const el = portraitRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setCursor({ x, y, active: true });
-  };
-
-  const handleMouseLeave = () => {
-    setCursor((prev) => ({ ...prev, active: false }));
-  };
-
-  const handleTouchMove = (e) => {
-    const el = portraitRef.current;
-    if (!el || !e.touches?.[0]) return;
-    const rect = el.getBoundingClientRect();
-    const x = ((e.touches[0].clientX - rect.left) / rect.width) * 100;
-    const y = ((e.touches[0].clientY - rect.top) / rect.height) * 100;
-    setCursor({ x, y, active: true });
-  };
-
-  const maskStyle = cursor.active
-    ? {
-        maskImage: `radial-gradient(circle 105px at ${cursor.x}% ${cursor.y}%, black 52%, transparent 100%)`,
-        WebkitMaskImage: `radial-gradient(circle 105px at ${cursor.x}% ${cursor.y}%, black 52%, transparent 100%)`,
-      }
-    : {
-        maskImage: 'radial-gradient(circle 0px at 50% 50%, black 0%, transparent 0%)',
-        WebkitMaskImage: 'radial-gradient(circle 0px at 50% 50%, black 0%, transparent 0%)',
-      };
+  const [isFluidActive, setIsFluidActive] = useState(false);
 
   return (
     <section id="About" className="py-24 sm:py-32 relative border-t border-white/5 overflow-hidden">
@@ -77,7 +46,7 @@ export default function AboutSection() {
             </div>
           </Reveal>
 
-          {/* Center Column (4 cols): Photorealistic Cutout + Cursor Spider-Man Spotlight Reveal */}
+          {/* Center Column (4 cols): WebGL 2D Fluid-Advection X-Ray Portrait (landonorris.com style) */}
           <Reveal delay={0.16} className="lg:col-span-4 flex justify-center relative">
             <div className="relative w-72 sm:w-80 aspect-[3/4] flex items-center justify-center group">
               
@@ -89,51 +58,34 @@ export default function AboutSection() {
                 <span className="absolute bottom-2 right-4 w-1.5 h-1.5 rounded-full bg-red-500 shadow-[0_0_10px_#ef4444]"></span>
               </div>
 
-              {/* Ambient Backlight */}
+              {/* Ambient Backlight reacting to fluid activity */}
               <div
                 className={`absolute inset-8 rounded-full blur-3xl transition-all duration-500 pointer-events-none ${
-                  cursor.active ? 'bg-red-600/25' : 'bg-blue-600/15'
+                  isFluidActive ? 'bg-red-600/25 scale-105' : 'bg-blue-600/15'
                 }`}
               ></div>
 
-              {/* 3:4 Portrait Stage */}
-              <div
-                ref={portraitRef}
-                onMouseMove={handleMouseMove}
-                onMouseLeave={handleMouseLeave}
-                onTouchMove={handleTouchMove}
-                onTouchEnd={handleMouseLeave}
-                className="relative w-full h-full overflow-hidden cursor-none"
-                style={{
-                  maskImage: 'linear-gradient(to bottom, black 86%, transparent 100%)',
-                  WebkitMaskImage: 'linear-gradient(to bottom, black 86%, transparent 100%)',
-                }}
-              >
-                {/* Layer 1: Base Clean Portrait (True Transparent PNG) */}
-                <img
-                  src="/about-frog-normal.png"
-                  alt="Rafid Muzakki Putra Andryan"
-                  className="w-full h-full object-cover select-none pointer-events-none"
-                />
-
-                {/* Layer 2: Pixel-Aligned Photorealistic Spider-Man Suit Reveal under Cursor (True Transparent PNG) */}
-                <img
-                  src="/about-frog-spiderman.png"
-                  alt="Rafid Muzakki Spider-Man Suit Reveal"
-                  className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none transition-opacity duration-150"
-                  style={{
-                    ...maskStyle,
-                    opacity: cursor.active ? 1 : 0,
-                  }}
-                />
-
-                {/* Cyan Cursor Dot Indicator */}
-                {cursor.active && (
-                  <span
-                    className="absolute w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee] pointer-events-none"
-                    style={{ left: `${cursor.x}%`, top: `${cursor.y}%` }}
-                  ></span>
-                )}
+              {/* 3:4 Interactive WebGL Fluid Portrait Stage */}
+              <div className="relative w-full h-full">
+                <Suspense
+                  fallback={
+                    <img
+                      src="/about-frog-normal.png"
+                      alt="Rafid Muzakki Putra Andryan"
+                      className="w-full h-full object-cover select-none pointer-events-none"
+                      style={{
+                        maskImage: 'linear-gradient(to bottom, black 86%, transparent 100%)',
+                        WebkitMaskImage: 'linear-gradient(to bottom, black 86%, transparent 100%)',
+                      }}
+                    />
+                  }
+                >
+                  <FluidRevealPortrait
+                    normalSrc="/about-frog-normal.png"
+                    revealSrc="/about-frog-spiderman.png"
+                    onActivityChange={setIsFluidActive}
+                  />
+                </Suspense>
               </div>
             </div>
           </Reveal>
