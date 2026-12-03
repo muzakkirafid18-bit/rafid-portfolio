@@ -109,18 +109,18 @@ export default function AboutSection() {
                   WebkitMaskImage: 'linear-gradient(to bottom, black 86%, transparent 100%)',
                 }}
               >
-                {/* Layer 1: Base Clean Portrait (Pure #050510 blended seamlessly with mix-blend-lighten) */}
+                {/* Layer 1: Base Clean Portrait (True Transparent PNG) */}
                 <img
-                  src="/about-frog-normal.jpg"
+                  src="/about-frog-normal.png"
                   alt="Rafid Muzakki Putra Andryan"
-                  className="w-full h-full object-cover mix-blend-lighten select-none pointer-events-none"
+                  className="w-full h-full object-cover select-none pointer-events-none"
                 />
 
-                {/* Layer 2: Pixel-Aligned Photorealistic Spider-Man Suit Reveal under Cursor */}
+                {/* Layer 2: Pixel-Aligned Photorealistic Spider-Man Suit Reveal under Cursor (True Transparent PNG) */}
                 <img
-                  src="/about-frog-spiderman.jpg"
+                  src="/about-frog-spiderman.png"
                   alt="Rafid Muzakki Spider-Man Suit Reveal"
-                  className="absolute inset-0 w-full h-full object-cover mix-blend-lighten select-none pointer-events-none transition-opacity duration-150"
+                  className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none transition-opacity duration-150"
                   style={{
                     ...maskStyle,
                     opacity: cursor.active ? 1 : 0,
@@ -130,7 +130,7 @@ export default function AboutSection() {
                 {/* Cyan Cursor Dot Indicator */}
                 {cursor.active && (
                   <span
-                    className="absolute w-2.5 h-2.5 -ml-1.25 -mt-1.25 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee] pointer-events-none"
+                    className="absolute w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee] pointer-events-none"
                     style={{ left: `${cursor.x}%`, top: `${cursor.y}%` }}
                   ></span>
                 )}
