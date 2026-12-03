@@ -82,7 +82,7 @@ export default function AboutSection() {
                 >
                   <FluidRevealPortrait
                     normalSrc="/about-frog-normal.png"
-                    revealSrc="/about-frog-spiderman.png"
+                    revealSrc="/about-frog-ayanokoji.png"
                     onActivityChange={setIsFluidActive}
                   />
                 </Suspense>

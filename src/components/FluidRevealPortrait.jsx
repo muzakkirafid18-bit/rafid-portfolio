@@ -234,8 +234,8 @@ const DISPLAY_FRAG = /* glsl */ `
     float portraitAlpha = mix(normalSample.a, spiderSample.a, mask);
     vec3 portraitColor = mix(normalSample.rgb, spiderSample.rgb, mask);
 
-    // Subtle rim glint along the liquid reveal boundary (crisp, never washes out skin tone)
-    vec3 rimColor = mix(vec3(0.95, 0.20, 0.28), vec3(0.30, 0.85, 1.0), 0.25);
+    // Subtle crimson-amber rim glint along the liquid reveal boundary (Ayanokoji palette)
+    vec3 rimColor = mix(vec3(0.92, 0.18, 0.28), vec3(0.98, 0.72, 0.25), 0.35);
     portraitColor += rimColor * rim * 0.11 * smoothstep(0.1, 0.5, portraitAlpha);
 
     // Smooth bottom fade into cosmic background so legs/hips never have a hard cut
@@ -261,7 +261,7 @@ const DISPLAY_FRAG = /* glsl */ `
 
 export default function FluidRevealPortrait({
   normalSrc = '/about-frog-normal.png',
-  revealSrc = '/about-frog-spiderman.png',
+  revealSrc = '/about-frog-ayanokoji.png',
   onActivityChange,
 }) {
   const containerRef = useRef(null);
@@ -734,7 +734,7 @@ export default function FluidRevealPortrait({
         {/* WebGL 2D Fluid-Advection X-Ray Reveal Canvas */}
         <canvas
           ref={canvasRef}
-          aria-label="Rafid Muzakki interactive Spider-Man fluid X-Ray reveal"
+          aria-label="Rafid Muzakki interactive Kiyotaka Ayanokoji fluid X-Ray reveal"
           className={`block w-full h-full pointer-events-none transition-opacity duration-300 ${
             webglReady ? 'opacity-100' : 'opacity-0'
           }`}
