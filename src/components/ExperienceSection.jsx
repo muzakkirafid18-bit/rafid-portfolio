@@ -8,7 +8,7 @@ export default function ExperienceSection() {
       major: 'Pengembangan Perangkat Lunak dan Gim (PPLG / RPL)',
       period: '2024 – Sekarang',
       badge: 'Active Student',
-      logo: '🎓',
+      logoImg: '/logo-smkn1-cibinong.png',
       desc: 'Fokus pada Backend Programming (PHP Native & Laravel), Relational Database (MySQL & PostgreSQL), dan Desktop Programming (C#).',
     },
     {
@@ -35,7 +35,7 @@ export default function ExperienceSection() {
       org: 'Proyek LSP SMKN 1 Cibinong (Validasi Neo One Academy)',
       period: '2026',
       badge: 'Industry Validated',
-      logo: '🏆',
+      logoImg: '/logo-smkn1-cibinong.png',
       desc: 'Merancang struktur basis data 54 tabel MySQL (lsp_p1_db), mengimplementasikan formulir standar BNSP (APL-01, APL-02, MAK Series) menggunakan PHP Native & PDO.',
     },
   ];
@@ -90,8 +90,16 @@ export default function ExperienceSection() {
             <StaggerContainer className="space-y-4">
               {educations.map((edu, idx) => (
                 <StaggerItem key={idx} className="cosmic-card rounded-2xl p-5 flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-blue-950/60 border border-blue-500/20 flex items-center justify-center text-2xl shrink-0">
-                    {edu.logo}
+                  <div className="w-12 h-12 rounded-xl bg-blue-950/60 border border-blue-500/20 flex items-center justify-center text-2xl shrink-0 p-1.5">
+                    {edu.logoImg ? (
+                      <img
+                        src={edu.logoImg}
+                        alt={`Logo ${edu.school}`}
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      edu.logo
+                    )}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -133,8 +141,16 @@ export default function ExperienceSection() {
             <div className="space-y-4">
               {experiences.map((exp, idx) => (
                 <div key={idx} className="cosmic-card rounded-2xl p-5 flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-indigo-950/60 border border-indigo-500/25 flex items-center justify-center text-2xl shrink-0">
-                    {exp.logo}
+                  <div className="w-12 h-12 rounded-xl bg-indigo-950/60 border border-indigo-500/25 flex items-center justify-center text-2xl shrink-0 p-1.5">
+                    {exp.logoImg ? (
+                      <img
+                        src={exp.logoImg}
+                        alt={exp.org}
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      exp.logo
+                    )}
                   </div>
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">

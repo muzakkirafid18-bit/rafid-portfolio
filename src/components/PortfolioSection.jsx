@@ -53,7 +53,13 @@ export default function PortfolioSection() {
       subtitle: 'Sistem Informasi Lembaga Sertifikasi Profesi Berbasis Web',
       category: 'Web Application',
       featured: true,
-      icon: <Globe className="w-5 h-5 text-blue-400" />,
+      icon: (
+        <img
+          src="/logo-smkn1-cibinong.png"
+          alt="Logo SMKN 1 Cibinong"
+          className="w-5 h-5 object-contain"
+        />
+      ),
       coverImage: '/lsp-screenshot.png',
       tech: ['PHP Native', 'MySQL (54 Tables)', 'Tailwind CSS', 'JavaScript'],
       github: 'https://github.com/muzakkirafid18-bit/LSP_Tes',

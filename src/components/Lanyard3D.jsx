@@ -89,7 +89,7 @@ function extractSuitCutout(photoImg) {
   return off;
 }
 
-function createCardFrontTexture(photoImg) {
+function createCardFrontTexture(photoImg, schoolLogoImg) {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 760;
@@ -151,26 +151,30 @@ function createCardFrontTexture(photoImg) {
   ctx.fillStyle = '#0c162b';
   ctx.fillRect(288, 67, 8, 8);
 
-  // Right School Shield Emblem (yellow-blue-white)
-  ctx.save();
-  ctx.translate(332, 71);
-  ctx.beginPath();
-  ctx.moveTo(0, -18);
-  ctx.lineTo(15, -13);
-  ctx.lineTo(13, 6);
-  ctx.lineTo(0, 18);
-  ctx.lineTo(-13, 6);
-  ctx.lineTo(-15, -13);
-  ctx.closePath();
-  ctx.fillStyle = '#2563eb';
-  ctx.fill();
-  ctx.lineWidth = 2.5;
-  ctx.strokeStyle = '#facc15';
-  ctx.stroke();
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 12px "Space Grotesk", sans-serif';
-  ctx.fillText('1', 0, 1);
-  ctx.restore();
+  // Right School Official Crest Logo (transparent PNG)
+  if (schoolLogoImg) {
+    ctx.drawImage(schoolLogoImg, 310, 49, 42, 42);
+  } else {
+    ctx.save();
+    ctx.translate(332, 71);
+    ctx.beginPath();
+    ctx.moveTo(0, -18);
+    ctx.lineTo(15, -13);
+    ctx.lineTo(13, 6);
+    ctx.lineTo(0, 18);
+    ctx.lineTo(-13, 6);
+    ctx.lineTo(-15, -13);
+    ctx.closePath();
+    ctx.fillStyle = '#2563eb';
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#facc15';
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 12px "Space Grotesk", sans-serif';
+    ctx.fillText('1', 0, 1);
+    ctx.restore();
+  }
 
   // School 3-line text
   ctx.fillStyle = '#0c162b';
@@ -310,7 +314,7 @@ function createCardFrontTexture(photoImg) {
   return texture;
 }
 
-function createCardBackTexture() {
+function createCardBackTexture(schoolLogoImg) {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 760;
@@ -333,18 +337,26 @@ function createCardBackTexture() {
   ctx.roundRect(216, 22, 80, 16, 8);
   ctx.fill();
 
+  if (schoolLogoImg) {
+    ctx.drawImage(schoolLogoImg, 256 - 48, 175, 96, 96);
+  }
+
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ebe4d5';
   ctx.font = '800 44px "Space Grotesk", sans-serif';
-  ctx.fillText('PORTFOLIO', 256, 330);
+  ctx.fillText('PORTFOLIO', 256, 340);
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = 'italic 22px "Inter", sans-serif';
-  ctx.fillText("Don't repeat yourself", 256, 380);
+  ctx.fillText("Don't repeat yourself", 256, 390);
 
   ctx.fillStyle = '#60a5fa';
   ctx.font = 'bold 20px "JetBrains Mono", monospace';
-  ctx.fillText('RAFID MUZAKKI', 256, 450);
+  ctx.fillText('RAFID MUZAKKI', 256, 460);
+
+  ctx.fillStyle = '#64748b';
+  ctx.font = '600 14px "JetBrains Mono", monospace';
+  ctx.fillText('SMKN 1 CIBINONG • PPLG', 256, 494);
 
   ctx.restore();
 
@@ -353,8 +365,8 @@ function createCardBackTexture() {
   return texture;
 }
 
-// Matte black flat strap with repeating "(R) Rafid Muzakki" pattern (persis Alfari!)
-function createFlatStrapTexture() {
+// Matte black flat strap with repeating transparent SMKN 1 Cibinong logo + "Rafid Muzakki"
+function createFlatStrapTexture(schoolLogoImg) {
   const canvas = document.createElement('canvas');
   canvas.width = 256;
   canvas.height = 1024;
@@ -372,25 +384,32 @@ function createFlatStrapTexture() {
   for (let y = 170; y < 1024; y += 340) {
     ctx.save();
     ctx.translate(128, y);
-    ctx.rotate(Math.PI / 2);
+    // -90deg matches vertical "PPLG • BACKEND" orientation & reads upright left-to-right when dragged
+    ctx.rotate(-Math.PI / 2);
 
-    // White circle icon with geometric 'R'
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.arc(-112, 0, 22, 0, Math.PI * 2);
-    ctx.stroke();
+    if (schoolLogoImg) {
+      // Transparent SMKN 1 Cibinong crest logo (background removed, logo only)
+      ctx.drawImage(schoolLogoImg, -142, -32, 64, 64);
+    } else {
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(-112, 0, 22, 0, Math.PI * 2);
+      ctx.stroke();
 
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '800 24px "Space Grotesk", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('R', -112, 1);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 24px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('R', -112, 1);
+    }
 
     // Crisp white sans-serif "Rafid Muzakki"
-    ctx.font = '700 32px "Space Grotesk", sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 31px "Space Grotesk", sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText('Rafid Muzakki', -76, 1);
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Rafid Muzakki', -68, 2);
     ctx.restore();
   }
 
@@ -430,7 +449,7 @@ function buildRibbonGeometry(points, halfWidth = 0.21) {
 
     if (i < segments) {
       const base = i * 2;
-      indices.push(base, base + 1, base + 2, base + 1, base + 3, base + 2);
+      indices.push(base, base + 2, base + 1, base + 1, base + 2, base + 3);
     }
   }
 
@@ -516,13 +535,53 @@ export default function Lanyard3D() {
     hookMesh.position.set(0, -0.09, 0);
     cardGroup.add(hookMesh);
 
-    // Load formal photo and chroma-key out red backdrop
+    const strapMat = new THREE.MeshStandardMaterial({
+      map: createFlatStrapTexture(),
+      roughness: 0.78,
+      metalness: 0.04,
+      side: THREE.DoubleSide,
+    });
+    let strapMesh = null;
+
+    // Load formal photo and transparent SMKN 1 Cibinong crest logo
+    let loadedPhoto = null;
+    let loadedSchoolLogo = null;
+    let disposed = false;
+
+    const refreshCardTextures = () => {
+      if (disposed) return;
+      const oldFront = frontMat.map;
+      frontMat.map = createCardFrontTexture(loadedPhoto, loadedSchoolLogo);
+      frontMat.needsUpdate = true;
+      if (oldFront) oldFront.dispose();
+
+      if (loadedSchoolLogo) {
+        const oldBack = backMat.map;
+        backMat.map = createCardBackTexture(loadedSchoolLogo);
+        backMat.needsUpdate = true;
+        if (oldBack) oldBack.dispose();
+
+        const oldStrap = strapMat.map;
+        strapMat.map = createFlatStrapTexture(loadedSchoolLogo);
+        strapMat.needsUpdate = true;
+        if (oldStrap) oldStrap.dispose();
+      }
+    };
+
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.src = '/rafid-foto.jpg';
     img.onload = () => {
-      frontMat.map = createCardFrontTexture(img);
-      frontMat.needsUpdate = true;
+      loadedPhoto = img;
+      refreshCardTextures();
+    };
+
+    const schoolLogoImg = new Image();
+    schoolLogoImg.crossOrigin = 'anonymous';
+    schoolLogoImg.src = '/logo-smkn1-cibinong.png';
+    schoolLogoImg.onload = () => {
+      loadedSchoolLogo = schoolLogoImg;
+      refreshCardTextures();
     };
 
     const computeAnchor = (w, h) => {
@@ -541,14 +600,6 @@ export default function Lanyard3D() {
       const p = new THREE.Vector3(anchorPos.x, anchorPos.y - i * segLength, 0);
       return { pos: p.clone(), oldPos: p.clone() };
     });
-
-    const strapMat = new THREE.MeshStandardMaterial({
-      map: createFlatStrapTexture(),
-      roughness: 0.78,
-      metalness: 0.04,
-      side: THREE.DoubleSide,
-    });
-    let strapMesh = null;
 
     const updateStrapMesh = () => {
       if (strapMesh) {
@@ -731,6 +782,7 @@ export default function Lanyard3D() {
     animate();
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(frameId);
       document.body.style.cursor = '';
       document.body.style.userSelect = '';

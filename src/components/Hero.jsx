@@ -1,5 +1,5 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
-import { ArrowRight, FileDown, Sparkles } from 'lucide-react';
+import { ArrowRight, FileDown } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './Icons';
 
 const Lanyard3D = lazy(() => import('./Lanyard3D'));
@@ -51,7 +51,11 @@ export default function Hero() {
           <div className="lg:col-span-7 space-y-6">
             {/* Greeting Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/50 border border-blue-500/30 text-blue-300 text-xs sm:text-sm font-mono shadow-[0_0_24px_rgba(37,99,235,0.2)]">
-              <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+              <img
+                src="/logo-smkn1-cibinong.png"
+                alt="Logo SMKN 1 Cibinong"
+                className="w-4 h-4 object-contain"
+              />
               <span>Backend Developer • SMKN 1 Cibinong</span>
             </div>
 
